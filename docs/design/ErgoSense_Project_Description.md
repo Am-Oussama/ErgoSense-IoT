@@ -1,5 +1,8 @@
 # ErgoSense: Full Project Description
 
+> **Status: design-stage document.** It was written before the prototype was finished, so some details differ from the working device (for example, the prototype uses a buzzer instead of a vibration motor, and a local Mosquitto broker instead of ThingsBoard). See [DOCUMENTATION_STATUS.md](../DOCUMENTATION_STATUS.md) for the full list of differences and [USER_GUIDE.md](../USER_GUIDE.md) for how the working prototype behaves.
+
+
 *A small wearable that reminds you to sit upright and take breaks. Prepared 23 October 2026.*
 
 **Status:** design document. Nothing is built or measured yet. Every number marked "proposed" is a starting value to tune during testing, not a result.
@@ -153,9 +156,6 @@ Alert annoyance is the main complaint in reviews of commercial trainers, so this
 6. Enclosure, wearing methods, battery tests and the user test.
 7. Stretch goals: maintenance mode, Telegram notifications, auto mode switching.
 
-## 13. Files in this project folder
+## 13. Where to find things
 
-- `ErgoSense_Comparison.md`: comparison with Upright and DIY projects
-- `ErgoSense_Component_Choices.md`: why this board, motor and sensor
-- `ErgoSense_Parts_List.md` and `.pdf`: parts list
-- `ErgoSense_Concept_Illustration.svg`: illustration of the final version
+See the repository README for the file layout. The behavior of the working prototype is in [../USER_GUIDE.md](../USER_GUIDE.md).

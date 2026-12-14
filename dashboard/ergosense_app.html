@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ErgoSense</title>
+<style>
+:root{--bg:#eef3f1;--card:#fff;--ink:#16302b;--mute:#5f7a73;--line:#d3e0db;--good:#1f9d7a;--bad:#d2493b;--warn:#d99a1e;--acc:#2b6cb0;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a18;--card:#172522;--ink:#e3f0ec;--mute:#8fa8a1;--line:#27403a;--good:#3ccfa3;--bad:#ff7a6b;--warn:#f0b64a;--acc:#6fb1ff;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Georgia,"Times New Roman",serif;padding:16px;max-width:760px;margin-inline:auto}
+h1{font-size:1.6rem;margin:4px 0 2px}h2{font-size:1rem;margin:0 0 10px;color:var(--mute);font-weight:normal}
+.sub{color:var(--mute);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.big{font-size:2rem;line-height:1.1}.lbl{color:var(--mute);font-size:.85rem}
+input,button{font:inherit;color:inherit;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 12px}
+button{cursor:pointer}button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+input[type=range]{width:100%;padding:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mute);margin-right:6px}
+.ok{background:var(--good)}.ko{background:var(--bad)}
+#ring{width:130px;height:130px}
+svg text{fill:var(--mute);font-size:9px;font-family:inherit}
+.log{font-size:.9rem;color:var(--mute);margin:0;padding-left:18px}
+</style>
+</head>
+<body>
+<h1>ErgoSense</h1>
+<p class="sub">Live posture from your desk device.</p>
+
+<div class="card">
+  <div class="row">
+    <label for="host" class="lbl">Broker address</label>
+    <input id="host" placeholder="192.168.1.50" size="16" inputmode="decimal">
+    <button id="go">Connect</button>
+    <span><span class="dot" id="cdot"></span><span id="conn">Not connected</span></span>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Right now</h2>
+  <div class="grid">
+    <div><div class="lbl">Device</div><div class="big" id="dev">-</div></div>
+    <div><div class="lbl">Mode</div><div class="big" id="mode">-</div></div>
+    <div><div class="lbl">State</div><div class="big" id="st">-</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Today</h2>
+  <div class="row" style="gap:20px">
+    <svg id="ring" viewBox="0 0 120 120" role="img" aria-label="Good posture today">
+      <circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/>
+      <circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="var(--good)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 314" transform="rotate(-90 60 60)"/>
+      <text id="pct" x="60" y="66" text-anchor="middle" style="font-size:24px;fill:var(--ink)">-</text>
+    </svg>
+    <div class="grid" style="flex:1">
+      <div><div class="lbl">Slouch alerts</div><div class="big" id="n">0</div></div>
+      <div><div class="lbl">Longest slouch</div><div class="big" id="lg">0 s</div></div>
+      <div><div class="lbl">Last event</div><div id="last">-</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Trend, per minute</h2>
+  <svg viewBox="0 0 300 110" width="100%" role="img" aria-label="Good posture and tilt per minute">
+    <line x1="0" y1="100" x2="300" y2="100" stroke="var(--line)"/>
+    <line x1="0" y1="50" x2="300" y2="50" stroke="var(--line)" stroke-dasharray="2 4"/>
+    <polyline id="lg1" fill="none" stroke="var(--good)" stroke-width="2"/>
+    <polyline id="lg2" fill="none" stroke="var(--warn)" stroke-width="2"/>
+    <text x="2" y="10">green: good posture % (0-100)</text>
+    <text x="2" y="22">amber: average tilt (0-40 deg)</text>
+  </svg>
+</div>
+
+<div class="card">
+  <h2>Settings</h2>
+  <div class="row" id="modes" role="group" aria-label="Mode">
+    <button data-m="EVERYDAY">Everyday</button><button data-m="FOCUS">Focus</button><button data-m="SILENT">Silent</button>
+  </div>
+  <div class="grid" style="margin-top:14px">
+    <div><label class="lbl" for="le">Everyday limit: <b id="lev">15</b> deg</label><input id="le" type="range" min="5" max="40" value="15"></div>
+    <div><label class="lbl" for="de">Everyday delay: <b id="dev2">10</b> s</label><input id="de" type="range" min="1" max="60" value="10"></div>
+    <div><label class="lbl" for="lf">Focus limit: <b id="lfv">10</b> deg</label><input id="lf" type="range" min="5" max="40" value="10"></div>
+    <div><label class="lbl" for="df">Focus delay: <b id="dfv">3</b> s</label><input id="df" type="range" min="1" max="60" value="3"></div>
+  </div>
+  <p class="lbl">Sliders send their value when you release them. The device resets to its defaults after a restart.</p>
+</div>
+
+<div class="card"><h2>Recent events</h2><ul class="log" id="log"></ul></div>
+
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>
+const $=id=>document.getElementById(id), T='ergosense/dev01/';
+let client=null, w=0, g=0, alerts=0, longest=0, pts=[];
+
+try{ $('host').value=localStorage.getItem('ergoHost')||(location.hostname&&location.protocol==='http:'?location.hostname:''); }catch(e){}
+
+function setConn(t,ok){ $('conn').textContent=t; $('cdot').className='dot '+(ok===true?'ok':ok===false?'ko':''); }
+
+function connect(){
+  const host=$('host').value.trim();
+  if(!host) return setConn('Enter the broker address',false);
+  if(typeof mqtt==='undefined') return setConn('Could not load the MQTT library (needs internet)',false);
+  try{ localStorage.setItem('ergoHost',host); }catch(e){}
+  if(client) client.end(true);
+  setConn('Connecting...');
+  client=mqtt.connect('ws://'+host+':9001',{reconnectPeriod:3000,connectTimeout:6000,clientId:'ergoapp-'+Math.random().toString(16).slice(2,8)});
+  client.on('connect',()=>{ setConn('Connected to '+host,true); client.subscribe(T+'#'); });
+  client.on('close',()=>setConn('Disconnected, retrying...',false));
+  client.on('error',e=>setConn('Error: '+e.message,false));
+  client.on('message',onMsg);
+}
+$('go').onclick=connect;
+
+function onMsg(topic,buf){
+  const k=topic.slice(T.length), s=buf.toString(); let j=null;
+  try{ j=JSON.parse(s); }catch(e){}
+  if(k==='status'){ const on=s.trim()==='online'; $('dev').textContent=on?'Online':'Offline'; $('dev').style.color=on?'var(--good)':'var(--bad)'; }
+  else if(k==='state'&&j){
+    $('mode').textContent=cap(j.mode); $('st').textContent=j.standby?'Standby':j.paused?'Paused':'Active';
+    document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===j.mode));
+  }
+  else if(k==='event'){
+    const name=(j&&(j.event||j.type))||s.trim();
+    if(name==='alert_on') alerts++;
+    if(name==='alert_off'&&j&&j.duration_s>longest) longest=j.duration_s;
+    $('n').textContent=alerts; $('lg').textContent=longest+' s';
+    const txt=name.replace(/_/g,' ')+(j&&j.tilt!=null?' ('+Math.round(j.tilt)+' deg)':'')+(j&&j.duration_s!=null?' ('+j.duration_s+' s)':'');
+    $('last').textContent=txt;
+    const li=document.createElement('li'); li.textContent=new Date().toLocaleTimeString()+'  '+txt;
+    $('log').prepend(li); while($('log').children.length>8) $('log').lastChild.remove();
+  }
+  else if(k==='summary'&&j){
+    const a=j.active_pct??100; w+=a; g+=(j.good_pct||0)*a;
+    const p=w?Math.round(g/w):0;
+    $('pct').textContent=p+'%'; $('arc').setAttribute('stroke-dasharray',(314*p/100)+' 314');
+    pts.push(j); if(pts.length>60) pts.shift(); draw();
+  }
+}
+
+function draw(){
+  const X=i=>pts.length<2?0:i*300/(pts.length-1);
+  $('lg1').setAttribute('points',pts.map((p,i)=>X(i)+','+(100-(p.good_pct||0)*0.9)).join(' '));
+  $('lg2').setAttribute('points',pts.map((p,i)=>X(i)+','+(100-Math.min(40,p.tilt_avg||0)/40*90)).join(' '));
+}
+function cap(s){ return s?s[0]+s.slice(1).toLowerCase():'-'; }
+
+function send(t,v){ if(client&&client.connected) client.publish(T+'cmd/'+t,String(v)); else setConn('Not connected, command not sent',false); }
+document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>send('mode',b.dataset.m));
+[['le','lev','limit_everyday'],['de','dev2','delay_everyday'],['lf','lfv','limit_focus'],['df','dfv','delay_focus']].forEach(([id,out,topic])=>{
+  $(id).oninput=()=>$(out).textContent=$(id).value;
+  $(id).onchange=()=>send(topic,$(id).value);
+});
+if($('host').value) connect();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Wi-Fi credentials (copy config.example.h to config.h locally)
+firmware/**/config.h
+
+# Arduino / IDE
+build/
+.vscode/
+.idea/
+
+# Mosquitto runtime files
+mosquitto.db
+
+# OS and temp files
+.DS_Store
+Thumbs.db
+*.log
+__pycache__/

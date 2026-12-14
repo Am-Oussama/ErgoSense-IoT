@@ -1,4 +1,9 @@
-# ErgoSense: Parts List
+# ErgoSense: Planned Parts List
+
+> **Status: design-stage document.** It was written before the prototype was finished, so some details differ from the working device (for example, the prototype uses a buzzer instead of a vibration motor, and a local Mosquitto broker instead of ThingsBoard). See [DOCUMENTATION_STATUS.md](../DOCUMENTATION_STATUS.md) for the full list of differences and [USER_GUIDE.md](../USER_GUIDE.md) for how the working prototype behaves.
+
+The list of parts actually used is in [../HARDWARE_AND_WIRING.md](../HARDWARE_AND_WIRING.md).
+
 
 *A single upper-back posture and break-reminder wearable. Prepared 23 October 2026. Capacities and prices are estimates to confirm with local suppliers.*
 

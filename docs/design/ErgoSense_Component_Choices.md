@@ -1,5 +1,8 @@
 # ErgoSense: Component Choices and Justification
 
+> **Status: design-stage document.** It was written before the prototype was finished, so some details differ from the working device (for example, the prototype uses a buzzer instead of a vibration motor, and a local Mosquitto broker instead of ThingsBoard). See [DOCUMENTATION_STATUS.md](../DOCUMENTATION_STATUS.md) for the full list of differences and [USER_GUIDE.md](../USER_GUIDE.md) for how the working prototype behaves.
+
+
 *Research date: 23 October 2026. All figures come from vendor pages, datasheets and datasheet summaries, not from our own measurements. Confirm them against the exact board and breakout purchased.*
 
 Each table compares the chosen part against realistic alternatives, and ends with an honest note on what would change the decision.
@@ -42,6 +45,8 @@ Each table compares the chosen part against realistic alternatives, and ends wit
 **Why ERM + transistor:** it is the cheapest discreet option, and three patterns made from timing (slouch, lean, break reminder) are enough for the first version. The Core Posture project uses the same approach.
 
 **Honest note:** we would move to the DRV2605L if user testing shows the patterns are hard to tell apart.
+
+**As built:** the university supplied a buzzer module, so the prototype uses a buzzer instead of a vibration motor (see [../HARDWARE_AND_WIRING.md](../HARDWARE_AND_WIRING.md)). The prototype board is a Freenove ESP32-WROVER; the XIAO ESP32-C3 in Table 1 is the plan for the compact version.
 
 **Design lesson:** vibration shakes the IMU. Pause sensor reads during each buzz and wait a short settling time afterward. Core Posture does this with a roughly 200 ms pause plus about 50 ms settling.
 

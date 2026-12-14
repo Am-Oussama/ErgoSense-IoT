@@ -1,5 +1,8 @@
 # ErgoSense: Comparison with Existing Solutions
 
+> **Status: design-stage document.** It was written before the prototype was finished, so some details differ from the working device (for example, the prototype uses a buzzer instead of a vibration motor, and a local Mosquitto broker instead of ThingsBoard). See [DOCUMENTATION_STATUS.md](../DOCUMENTATION_STATUS.md) for the full list of differences and [USER_GUIDE.md](../USER_GUIDE.md) for how the working prototype behaves.
+
+
 *Research date: 23 October 2026. Prices and specs change, so re-check before presenting.*
 
 ## Legend
@@ -14,7 +17,7 @@
 
 | Capability | Upright GO S | Upright GO 2 | DIY projects reviewed | ErgoSense (target) |
 |---|---|---|---|---|
-| Vibration alert on slouch | X | X | ~ (LED/buzzer common) | X |
+| Alert on slouch (vibration or sound) | X (vibration) | X (vibration) | ~ (LED/buzzer common) | X (buzzer sound and RGB LED in the prototype) |
 | Calibration to your own posture | X | X | ~ | X |
 | Adjustable delay / sensitivity | X | X | – | X |
 | Silent tracking mode | X | X | – | X |
